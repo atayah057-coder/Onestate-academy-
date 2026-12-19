@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1b">
+  <meta name="description" content="MESA Academy - منصة تدريب الإداريين في OneState RP">
+  <title>MESA Academy | أكاديمية تدريب الإداريين</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MESA Academy">
+      <span class="brand-mark">M</span><span><b>MESA</b><small>ACADEMY</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#paths">المسارات</a><a href="#lessons">الدروس</a><a href="#practice">الاختبارات</a>
+    </nav>
+    <button class="button button-ghost admin-open" id="openAdmin">لوحة المحتوى <span>⚙</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ONESTATE ADMINISTRATION TRAINING</div>
+        <h1>تعلّم الإدارة<br><em>بثقة واحتراف</em></h1>
+        <p>رحلتك التدريبية لفهم القوانين، تحليل الحالات، واختيار الإجراء الإداري الصحيح في MESA.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#paths">ابدأ التدريب <span>←</span></a>
+          <a class="button button-ghost" href="#lessons">استكشف الدروس</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statLessons">10</b><small>وحدات تدريبية</small></div>
+          <div><b id="statQuestions">15</b><small>سؤالًا تدريبيًا</small></div>
+          <div><b id="statProgress">0%</b><small>إنجازك الحالي</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/mesa-academy-hero.png" alt="تصميم أكاديمية ميسا التدريبية">
+        <div class="floating-note"><span class="note-icon">✦</span><span><b>تعلّم بالمشاهدة والتطبيق</b><small>دروس • أمثلة • اختبارات</small></span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap progress-strip">
+      <div><span class="section-kicker">مسارك التدريبي</span><h2>كل خطوة تقرّبك من الاحتراف</h2></div>
+      <div class="progress-area"><div class="progress-label"><span>تقدمك في الأكاديمية</span><b id="progressText">0%</b></div><div class="progress-track"><i id="progressBar"></i></div><small id="progressHint">ابدأ أول درس لتسجيل تقدمك.</small></div>
+    </section>
+
+    <section class="section-wrap" id="paths">
+      <div class="section-heading"><div><span class="section-kicker">LEARNING PATH</span><h2>المسارات التدريبية</h2><p>تعلّم خطوة بخطوة، من أساسيات الإدارة إلى اتخاذ القرار.</p></div></div>
+      <div class="path-grid" id="pathGrid"></div>
+    </section>
+
+    <section class="section-wrap" id="lessons">
+      <div class="section-heading section-heading-row"><div><span class="section-kicker">TRAINING LIBRARY</span><h2>مكتبة الدروس</h2><p>اختر درسًا لقراءة الشرح ومشاهدة الأمثلة وحل الأسئلة.</p></div><div class="filter-wrap"><input id="lessonSearch" type="search" placeholder="ابحث عن درس أو كود..."><select id="categoryFilter"><option value="all">كل الأقسام</option><option value="أساسيات">أساسيات</option><option value="قوانين RP">قوانين RP</option><option value="المناطق">المناطق</option><option value="الفصائل">الفصائل</option><option value="الإجراءات">الإجراءات</option></select></div></div>
+      <div class="lesson-layout">
+        <div class="lesson-list" id="lessonList"></div>
+        <article class="lesson-detail" id="lessonDetail"><div class="empty-state"><span>✦</span><h3>اختر درسًا من القائمة</h3><p>ستظهر هنا تفاصيل القانون والأمثلة والفيديو والاختبار.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section-wrap practice-section" id="practice">
+      <div class="section-heading"><div><span class="section-kicker">KNOWLEDGE CHECK</span><h2>اختبر جاهزيتك</h2><p>طبّق ما تعلمته في أسئلة وسيناريوهات تحاكي العمل الإداري.</p></div></div>
+      <div class="practice-card">
+        <div class="practice-icon">✧</div><div class="practice-copy"><h3>الاختبار النهائي التمهيدي</h3><p>أسئلة متنوعة من الدروس المتاحة. تظهر النتيجة والتفسيرات بعد التسليم.</p><small>5 أسئلة • تصحيح فوري • بدون ضغط وقت</small></div>
+        <button class="button button-primary" id="startFinalQuiz">ابدأ الاختبار <span>←</span></button>
+      </div>
+      <div id="quizArea"></div>
+    </section>
+
+    <section class="section-wrap principles">
+      <div><span class="section-kicker">MESA STANDARD</span><h2>مبادئ الإداري المحترف</h2><p>القوة الإدارية ليست في سرعة العقوبة، بل في دقة القرار وعدالته.</p></div>
+      <div class="principle-grid">
+        <div><b>01</b><h3>الحياد</h3><p>عامل جميع اللاعبين وفق القواعد نفسها.</p></div>
+        <div><b>02</b><h3>التحقق</h3><p>راجع سياق الحالة والأدلة قبل القرار.</p></div>
+        <div><b>03</b><h3>الدقة</h3><p>طابق الواقعة مع الكود والإجراء المعتمد.</p></div>
+        <div><b>04</b><h3>التوثيق</h3><p>اتبع قنوات وإجراءات الفريق المعتمدة.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">M</span><span><b>MESA</b><small>ACADEMY</small></span></a><p>منصة تدريبية مساعدة لإداريي OneState RP.</p><small>© <span id="year"></span> MESA Academy · يجب اعتماد القوانين والعقوبات من الإدارة الرسمية.</small></footer>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-head"><div><span class="section-kicker">CONTENT MANAGER</span><h2 id="adminTitle">إدارة المحتوى</h2></div><button class="icon-button" id="closeAdmin" aria-label="إغلاق">✕</button></div>
+      <div class="notice"><b>تنبيه:</b> هذه لوحة محلية للمعاينة على هذا المتصفح فقط. لا يوجد تسجيل دخول آمن أو مزامنة بين الإداريين في نسخة GitHub Pages.</div>
+      <div class="admin-tabs"><button class="active" data-tab="videoTab">إضافة فيديو</button><button data-tab="lessonTab">إضافة درس</button><button data-tab="exportTab">تصدير المحتوى</button></div>
+      <div class="admin-pane active" id="videoTab">
+        <label>اختر الدرس<select id="videoLesson"></select></label>
+        <label>عنوان الفيديو<input id="videoTitle" placeholder="مثال: شرح حالات القتل في المنطقة الخضراء"></label>
+        <label>رابط YouTube<input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+        <button class="button button-primary" id="saveVideo">إضافة الفيديو لهذا الدرس</button>
+        <p class="form-help">يُحفظ الرابط محليًا في متصفحك. لإظهاره لجميع المستخدمين، أضفه لاحقًا إلى ملف المحتوى وارفَع التحديث إلى GitHub.</p>
+      </div>
+      <div class="admin-pane" id="lessonTab">
+        <label>عنوان الدرس<input id="newLessonTitle" placeholder="عنوان الدرس"></label>
+        <label>القسم<select id="newLessonCategory"><option>أساسيات</option><option>قوانين RP</option><option>المناطق</option><option>الفصائل</option><option>الإجراءات</option></select></label>
+        <label>الكود أو التصنيف<input id="newLessonCode" placeholder="مثال: RP13"></label>
+        <label>الشرح<textarea id="newLessonText" rows="4" placeholder="اكتب شرحًا واضحًا للحالة..."></textarea></label>
+        <button class="button button-primary" id="saveLesson">إضافة الدرس محليًا</button>
+        <p class="form-help">الدروس الجديدة في هذه النسخة تحفظ على جهازك فقط. استخدم تصدير المحتوى لحفظ نسخة JSON.</p>
+      </div>
+      <div class="admin-pane" id="exportTab">
+        <p>نزّل نسخة من الدروس والفيديوهات التي أضفتها محليًا، ثم يمكن إدخالها في ملفات الموقع لنشرها لجميع المتدربين.</p>
+        <button class="button button-primary" id="exportData">تنزيل نسخة المحتوى JSON</button>
+        <button class="button button-ghost" id="resetLocal">مسح التعديلات المحلية</button>
+      </div>
+      <div class="admin-status" id="adminStatus" role="status"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
